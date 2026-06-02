@@ -1,0 +1,1214 @@
+<meta name='viewport' content='width=device-width, initial-scale=1'/><!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مسابقه فارسی - طراحی: زهرا عبدی</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Lalezar&family=Vazirmatn:wght@300;400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- صفحه اول -->
+    <div id="start-screen" class="screen active">
+        <div class="flower-background">
+            <div class="flowers">
+                <div class="flower flower1"><i class="fas fa-spa"></i></div>
+                <div class="flower flower2"><i class="fas fa-spa"></i></div>
+                <div class="flower flower3"><i class="fas fa-spa"></i></div>
+                <div class="flower flower4"><i class="fas fa-spa"></i></div>
+                <div class="flower flower5"><i class="fas fa-spa"></i></div>
+            </div>
+            
+            <div class="main-title">
+                <h1><i class="fas fa-crown"></i> مسابقه فارسی <i class="fas fa-crown"></i></h1>
+                <p class="subtitle">بازی آموزشی زبان فارسی</p>
+            </div>
+            
+            <div class="designer-info">
+                <div class="color-palette">
+                    <div class="color" style="background-color: #ff6b8b;"></div>
+                    <div class="color" style="background-color: #6bffb8;"></div>
+                    <div class="color" style="background-color: #6b8bff;"></div>
+                    <div class="color" style="background-color: #ffb86b;"></div>
+                    <div class="color" style="background-color: #b86bff;"></div>
+                </div>
+                <p class="designer-text">طراح: زهرا عبدی</p>
+                <div class="paint-brush">
+                    <i class="fas fa-paint-brush"></i>
+                </div>
+            </div>
+            
+            <div class="login-form">
+                <div class="input-group">
+                    <label for="student-name"><i class="fas fa-user"></i> نام دانش آموز:</label>
+                    <input type="text" id="student-name" placeholder="نام خود را وارد کنید">
+                </div>
+                
+                <div class="input-group">
+                    <label for="student-grade"><i class="fas fa-graduation-cap"></i> پایه تحصیلی:</label>
+                    <select id="student-grade">
+                        <option value="">پایه را انتخاب کنید</option>
+                        <option value="first">اول</option>
+                        <option value="second">دوم</option>
+                        <option value="third">سوم</option>
+                        <option value="fourth">چهارم</option>
+                        <option value="fifth">پنجم</option>
+                        <option value="sixth">ششم</option>
+                    </select>
+                </div>
+                
+                <button id="start-game-btn" class="btn">
+                    <i class="fas fa-play"></i> شروع بازی
+                </button>
+            </div>
+            
+            <div class="music-controls">
+                <button id="music-toggle" class="music-btn">
+                    <i class="fas fa-volume-up"></i> موزیک بازی
+                </button>
+                <div class="volume-control">
+                    <input type="range" id="volume-slider" min="0" max="100" value="70">
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- صفحه بازی -->
+    <div id="game-screen" class="screen">
+        <div class="game-header">
+            <div class="player-info">
+                <span id="player-name-display">نام بازیکن</span>
+                <span id="player-grade-display">پایه: -</span>
+            </div>
+            
+            <div class="score-time">
+                <div class="score">
+                    <i class="fas fa-star"></i> امتیاز: <span id="score">0</span>
+                </div>
+                <div class="time">
+                    <i class="fas fa-clock"></i> زمان: <span id="timer">60</span> ثانیه
+                </div>
+            </div>
+            
+            <button id="back-to-menu" class="btn-small">
+                <i class="fas fa-home"></i> منو
+            </button>
+        </div>
+        
+        <div class="game-container">
+            <div class="question-section">
+                <h2 id="question-text">سوال اینجا نمایش داده می‌شود</h2>
+                <div class="options-container" id="options-container">
+                    <!-- گزینه‌ها اینجا ایجاد می‌شوند -->
+                </div>
+            </div>
+            
+            <div class="animation-area">
+                <div class="animated-object" id="animated-object">
+                    <i class="fas fa-book-open"></i>
+                </div>
+                <div class="feedback" id="feedback"></div>
+            </div>
+            
+            <div class="game-controls">
+                <button id="next-question" class="btn" disabled>
+                    <i class="fas fa-forward"></i> سوال بعدی
+                </button>
+                <button id="hint-btn" class="btn-small">
+                    <i class="fas fa-lightbulb"></i> راهنمایی
+                </button>
+            </div>
+        </div>
+        
+        <div class="progress-container">
+            <div class="progress-bar">
+                <div class="progress-fill" id="progress-fill"></div>
+            </div>
+            <div class="progress-text">سوال <span id="current-question">1</span> از <span id="total-questions">10</span></div>
+        </div>
+    </div>
+    
+    <!-- صفحه پایان بازی -->
+    <div id="end-screen" class="screen">
+        <div class="result-container">
+            <h2><i class="fas fa-trophy"></i> پایان بازی</h2>
+            
+            <div class="result-card">
+                <div class="result-icon">
+                    <i class="fas fa-award"></i>
+                </div>
+                
+                <div class="result-details">
+                    <p id="final-player-name">نام: -</p>
+                    <p id="final-grade">پایه: -</p>
+                    <p class="final-score">امتیاز نهایی: <span id="final-score">0</span></p>
+                    <p class="result-message" id="result-message"></p>
+                </div>
+                
+                <div class="result-animation">
+                    <div class="confetti"></div>
+                    <div class="confetti"></div>
+                    <div class="confetti"></div>
+                </div>
+            </div>
+            
+            <div class="result-actions">
+                <button id="play-again-btn" class="btn">
+                    <i class="fas fa-redo"></i> بازی مجدد
+                </button>
+                <button id="back-to-start-btn" class="btn">
+                    <i class="fas fa-home"></i> صفحه اصلی
+                </button>
+            </div>
+            
+            <div class="designer-credit">
+                <p>طراحی و توسعه: زهرا عبدی</p>
+                <div class="colorful-design">
+                    <i class="fas fa-palette"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- پخش کننده موزیک -->
+    <audio id="background-music" loop>
+        <!-- موزیک پس زمینه -->
+        <source src="https://assets.mixkit.co/music/preview/mixkit-game-show-suspense-waiting-667.mp3" type="audio/mpeg">
+    </audio>
+    
+    <audio id="correct-sound">
+        <!-- صدای پاسخ صحیح -->
+        <source src="https://assets.mixkit.co/sfx/preview/mixkit-correct-answer-tone-2870.mp3" type="audio/mpeg">
+    </audio>
+    
+    <audio id="wrong-sound">
+        <!-- صدای پاسخ غلط -->
+        <source src="https://assets.mixkit.co/sfx/preview/mixkit-wrong-answer-fail-notification-946.mp3" type="audio/mpeg">
+    </audio>
+    
+    <script src="script.js"></script>
+</body>
+</html>
+<style>/* استایل کلی */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Vazirmatn', sans-serif;
+    background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+    color: #333;
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+.screen {
+    display: none;
+    width: 100%;
+    min-height: 100vh;
+    padding: 20px;
+}
+
+.screen.active {
+    display: block;
+}
+
+/* صفحه اول */
+.flower-background {
+    background: linear-gradient(to bottom, #e0f7fa, #fce4ec);
+    min-height: 100vh;
+    border-radius: 20px;
+    padding: 30px;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+}
+
+.flowers {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 0;
+    pointer-events: none;
+}
+
+.flower {
+    position: absolute;
+    font-size: 40px;
+    color: #ff6b8b;
+    opacity: 0.7;
+    animation: float 6s infinite ease-in-out;
+}
+
+.flower1 { top: 10%; left: 10%; animation-delay: 0s; }
+.flower2 { top: 20%; right: 15%; animation-delay: 1s; color: #6bffb8; }
+.flower3 { bottom: 30%; left: 20%; animation-delay: 2s; color: #6b8bff; }
+.flower4 { bottom: 20%; right: 25%; animation-delay: 3s; color: #ffb86b; }
+.flower5 { top: 40%; left: 50%; animation-delay: 4s; color: #b86bff; }
+
+@keyframes float {
+    0%, 100% { transform: translateY(0) rotate(0deg); }
+    50% { transform: translateY(-20px) rotate(10deg); }
+}
+
+.main-title {
+    text-align: center;
+    margin: 40px 0 60px;
+    padding: 20px;
+    background: rgba(255, 255, 255, 0.9);
+    border-radius: 20px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+}
+
+.main-title h1 {
+    font-family: 'Lalezar', cursive;
+    font-size: 3.5rem;
+    color: #d81b60;
+    margin-bottom: 10px;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.subtitle {
+    font-size: 1.5rem;
+    color: #5d4037;
+}
+
+.designer-info {
+    background: rgba(255, 255, 255, 0.9);
+    border-radius: 15px;
+    padding: 20px;
+    margin: 0 auto 40px;
+    max-width: 500px;
+    text-align: center;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+}
+
+.color-palette {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin-bottom: 15px;
+}
+
+.color {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    box-shadow: 0 3px 6px rgba(0, 0, 0, 0.2);
+    transition: transform 0.3s;
+}
+
+.color:hover {
+    transform: scale(1.2);
+}
+
+.designer-text {
+    font-size: 1.3rem;
+    color: #5d4037;
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+
+.paint-brush {
+    font-size: 2rem;
+    color: #ff6b8b;
+    animation: brushMove 3s infinite alternate;
+}
+
+@keyframes brushMove {
+    0% { transform: translateX(0) rotate(0deg); }
+    100% { transform: translateX(20px) rotate(20deg); }
+}
+
+.login-form {
+    background: rgba(255, 255, 255, 0.95);
+    max-width: 500px;
+    margin: 0 auto 40px;
+    padding: 30px;
+    border-radius: 20px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+}
+
+.input-group {
+    margin-bottom: 25px;
+}
+
+.input-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: bold;
+    color: #5d4037;
+    font-size: 1.1rem;
+}
+
+.input-group input, .input-group select {
+    width: 100%;
+    padding: 15px;
+    border: 2px solid #e0e0e0;
+    border-radius: 10px;
+    font-family: 'Vazirmatn', sans-serif;
+    font-size: 1rem;
+    transition: border-color 0.3s;
+}
+
+.input-group input:focus, .input-group select:focus {
+    outline: none;
+    border-color: #ff6b8b;
+}
+
+.btn {
+    display: block;
+    width: 100%;
+    padding: 18px;
+    background: linear-gradient(to right, #ff6b8b, #ff8e53);
+    color: white;
+    border: none;
+    border-radius: 10px;
+    font-family: 'Lalezar', cursive;
+    font-size: 1.4rem;
+    cursor: pointer;
+    transition: all 0.3s;
+    box-shadow: 0 5px 15px rgba(255, 107, 139, 0.4);
+}
+
+.btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(255, 107, 139, 0.6);
+}
+
+.btn:active {
+    transform: translateY(1px);
+}
+
+.music-controls {
+    background: rgba(255, 255, 255, 0.9);
+    max-width: 500px;
+    margin: 0 auto;
+    padding: 20px;
+    border-radius: 15px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+}
+
+.music-btn {
+    padding: 12px 25px;
+    background: linear-gradient(to right, #6b8bff, #6bffb8);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-family: 'Vazirmatn', sans-serif;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.music-btn:hover {
+    transform: scale(1.05);
+}
+
+.volume-control {
+    width: 100%;
+}
+
+.volume-control input {
+    width: 100%;
+}
+
+/* صفحه بازی */
+.game-header {
+    background: linear-gradient(to right, #6b8bff, #6bffb8);
+    color: white;
+    padding: 20px;
+    border-radius: 15px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+    box-shadow: 0 5px 15px rgba(107, 139, 255, 0.4);
+}
+
+.player-info {
+    font-size: 1.2rem;
+}
+
+.score-time {
+    display: flex;
+    gap: 30px;
+    font-size: 1.2rem;
+}
+
+.btn-small {
+    padding: 10px 20px;
+    background: rgba(255, 255, 255, 0.2);
+    color: white;
+    border: 2px solid white;
+    border-radius: 8px;
+    font-family: 'Vazirmatn', sans-serif;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.btn-small:hover {
+    background: rgba(255, 255, 255, 0.3);
+}
+
+.game-container {
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+    background: rgba(255, 255, 255, 0.95);
+    padding: 30px;
+    border-radius: 20px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+}
+
+.question-section {
+    text-align: center;
+}
+
+#question-text {
+    font-size: 1.8rem;
+    color: #5d4037;
+    margin-bottom: 30px;
+    line-height: 1.5;
+}
+
+.options-container {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+}
+
+.option {
+    padding: 20px;
+    background: #f5f5f5;
+    border: 2px solid #e0e0e0;
+    border-radius: 10px;
+    font-size: 1.2rem;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.option:hover {
+    background: #e8f5e9;
+    transform: translateY(-3px);
+}
+
+.option.correct {
+    background: #c8e6c9;
+    border-color: #4caf50;
+    color: #2e7d32;
+}
+
+.option.wrong {
+    background: #ffcdd2;
+    border-color: #f44336;
+    color: #c62828;
+}
+
+.animation-area {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 200px;
+    position: relative;
+}
+
+.animated-object {
+    font-size: 5rem;
+    color: #ff6b8b;
+    animation: bounce 2s infinite alternate;
+}
+
+@keyframes bounce {
+    0% { transform: translateY(0) scale(1); }
+    100% { transform: translateY(-20px) scale(1.1); }
+}
+
+.feedback {
+    margin-top: 20px;
+    font-size: 1.5rem;
+    font-weight: bold;
+    padding: 10px 20px;
+    border-radius: 10px;
+    opacity: 0;
+    transition: opacity 0.5s;
+}
+
+.feedback.correct {
+    color: #4caf50;
+    background: rgba(200, 230, 201, 0.5);
+    opacity: 1;
+}
+
+.feedback.wrong {
+    color: #f44336;
+    background: rgba(255, 205, 210, 0.5);
+    opacity: 1;
+}
+
+.game-controls {
+    display: flex;
+    justify-content: space-between;
+}
+
+.progress-container {
+    margin-top: 30px;
+}
+
+.progress-bar {
+    height: 20px;
+    background: #e0e0e0;
+    border-radius: 10px;
+    overflow: hidden;
+    margin-bottom: 10px;
+}
+
+.progress-fill {
+    height: 100%;
+    background: linear-gradient(to right, #ff6b8b, #ff8e53);
+    width: 10%;
+    transition: width 0.5s;
+}
+
+.progress-text {
+    text-align: center;
+    font-size: 1.1rem;
+    color: #5d4037;
+}
+
+/* صفحه پایان بازی */
+.result-container {
+    max-width: 600px;
+    margin: 50px auto;
+    background: rgba(255, 255, 255, 0.95);
+    padding: 40px;
+    border-radius: 25px;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+    text-align: center;
+}
+
+.result-container h2 {
+    font-family: 'Lalezar', cursive;
+    font-size: 2.8rem;
+    color: #d81b60;
+    margin-bottom: 30px;
+}
+
+.result-card {
+    background: linear-gradient(135deg, #fce4ec, #f3e5f5);
+    padding: 30px;
+    border-radius: 20px;
+    margin-bottom: 30px;
+    position: relative;
+    overflow: hidden;
+}
+
+.result-icon {
+    font-size: 4rem;
+    color: #ffb300;
+    margin-bottom: 20px;
+}
+
+.result-details {
+    font-size: 1.3rem;
+    margin-bottom: 20px;
+}
+
+.final-score {
+    font-size: 1.8rem;
+    font-weight: bold;
+    color: #d81b60;
+    margin: 15px 0;
+}
+
+.result-message {
+    font-size: 1.5rem;
+    font-weight: bold;
+    margin-top: 15px;
+    padding: 10px;
+    border-radius: 10px;
+}
+
+.result-animation {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 0;
+    pointer-events: none;
+}
+
+.confetti {
+    position: absolute;
+    width: 15px;
+    height: 15px;
+    background: #ff6b8b;
+    border-radius: 50%;
+    animation: confettiFall 5s infinite linear;
+}
+
+.confetti:nth-child(2) {
+    background: #6bffb8;
+    left: 30%;
+    animation-delay: 1s;
+}
+
+.confetti:nth-child(3) {
+    background: #6b8bff;
+    left: 70%;
+    animation-delay: 2s;
+}
+
+@keyframes confettiFall {
+    0% { top: -20px; transform: rotate(0deg); }
+    100% { top: 100%; transform: rotate(360deg); }
+}
+
+.result-actions {
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+}
+
+.designer-credit {
+    margin-top: 40px;
+    padding-top: 20px;
+    border-top: 2px dashed #e0e0e0;
+    color: #5d4037;
+}
+
+.colorful-design {
+    font-size: 2rem;
+    color: #ff6b8b;
+    margin-top: 10px;
+    animation: spin 4s infinite linear;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+/* رسپانسیو */
+@media (max-width: 768px) {
+    .main-title h1 {
+        font-size: 2.5rem;
+    }
+    
+    .options-container {
+        grid-template-columns: 1fr;
+    }
+    
+    .game-header {
+        flex-direction: column;
+        gap: 15px;
+        text-align: center;
+    }
+    
+    .score-time {
+        flex-direction: column;
+        gap: 10px;
+    }
+    
+    .result-actions {
+        flex-direction: column;
+    }
+    
+    .btn {
+        font-size: 1.2rem;
+        padding: 15px;
+    }
+}
+</style><script>// متغیرهای بازی
+let currentScreen = 'start';
+let playerName = '';
+let playerGrade = '';
+let score = 0;
+let timeLeft = 60;
+let timerInterval;
+let currentQuestionIndex = 0;
+let questions = [];
+let musicEnabled = true;
+let volume = 0.7;
+
+// عناصر DOM
+const startScreen = document.getElementById('start-screen');
+const gameScreen = document.getElementById('game-screen');
+const endScreen = document.getElementById('end-screen');
+const studentNameInput = document.getElementById('student-name');
+const studentGradeSelect = document.getElementById('student-grade');
+const startGameBtn = document.getElementById('start-game-btn');
+const playerNameDisplay = document.getElementById('player-name-display');
+const playerGradeDisplay = document.getElementById('player-grade-display');
+const scoreDisplay = document.getElementById('score');
+const timerDisplay = document.getElementById('timer');
+const questionText = document.getElementById('question-text');
+const optionsContainer = document.getElementById('options-container');
+const nextQuestionBtn = document.getElementById('next-question');
+const hintBtn = document.getElementById('hint-btn');
+const backToMenuBtn = document.getElementById('back-to-menu');
+const progressFill = document.getElementById('progress-fill');
+const currentQuestionDisplay = document.getElementById('current-question');
+const totalQuestionsDisplay = document.getElementById('total-questions');
+const finalPlayerName = document.getElementById('final-player-name');
+const finalGrade = document.getElementById('final-grade');
+const finalScore = document.getElementById('final-score');
+const resultMessage = document.getElementById('result-message');
+const playAgainBtn = document.getElementById('play-again-btn');
+const backToStartBtn = document.getElementById('back-to-start-btn');
+const musicToggleBtn = document.getElementById('music-toggle');
+const volumeSlider = document.getElementById('volume-slider');
+const backgroundMusic = document.getElementById('background-music');
+const correctSound = document.getElementById('correct-sound');
+const wrongSound = document.getElementById('wrong-sound');
+const animatedObject = document.getElementById('animated-object');
+const feedback = document.getElementById('feedback');
+
+// سوالات بازی
+questions = [
+    {
+        question: "کدام کلمه با بقیه متفاوت است؟",
+        options: ["سیب", "موز", "میز", "پرتقال"],
+        correctAnswer: 2,
+        hint: "سه تا میوه هستند و یکی مبلمان!"
+    },
+    {
+        question: "مترادف کلمه 'خوشحال' چیست؟",
+        options: ["غمگین", "شاد", "عصبانی", "خسته"],
+        correctAnswer: 1,
+        hint: "هم معنی خوشحال"
+    },
+    {
+        question: "جمع کلمه 'کتاب' چیست؟",
+        options: ["کتابها", "کتابان", "کتاب‌ها", "کتابی"],
+        correctAnswer: 2,
+        hint: "با نیم‌فاصله نوشته می‌شود"
+    },
+    {
+        question: "کدام کلمه صحیح نوشته شده است؟",
+        options: ["زندگی", "زندکی", "زندکی", "زندگبی"],
+        correctAnswer: 0,
+        hint: "با 'گ' نوشته می‌شود"
+    },
+    {
+        question: "مخالف کلمه 'روز' چیست؟",
+        options: ["صبح", "شب", "ظهر", "عصر"],
+        correctAnswer: 1,
+        hint: "وقتی خورشید نیست"
+    },
+    {
+        question: "کدام کلمه اسم است؟",
+        options: ["می‌رود", "زیبا", "مدرسه", "سریع"],
+        correctAnswer: 2,
+        hint: "یک مکان است"
+    },
+    {
+        question: "کدام کلمه فعل است؟",
+        options: ["آسمان", "خوشمزه", "می‌خواند", "سبز"],
+        correctAnswer: 2,
+        hint: "یک کار است"
+    },
+    {
+        question: "کدام جمله صحیح است؟",
+        options: ["من به مدرسه رفت.", "من به مدرسه می‌روم.", "من به مدرسه رفتن.", "من به مدرسه رفتم."],
+        correctAnswer: 3,
+        hint: "زمان گذشته"
+    },
+    {
+        question: "معنی کلمه 'درخت' چیست؟",
+        options: ["گیاه بزرگ", "حیوان", "وسیله نقلیه", "خوراکی"],
+        correctAnswer: 0,
+        hint: "در پارک می‌بینیم"
+    },
+    {
+        question: "کدام کلمه با 'آ' شروع می‌شود؟",
+        options: ["ابر", "باغ", "چشم", "دست"],
+        correctAnswer: 0,
+        hint: "اولین حرف الفبا"
+    }
+];
+
+// مقداردهی اولیه بازی
+function initGame() {
+    // تنظیم رویدادها
+    startGameBtn.addEventListener('click', startGame);
+    nextQuestionBtn.addEventListener('click', nextQuestion);
+    hintBtn.addEventListener('click', showHint);
+    backToMenuBtn.addEventListener('click', goToStartScreen);
+    playAgainBtn.addEventListener('click', restartGame);
+    backToStartBtn.addEventListener('click', goToStartScreen);
+    musicToggleBtn.addEventListener('click', toggleMusic);
+    volumeSlider.addEventListener('input', updateVolume);
+    
+    // تنظیم موزیک
+    backgroundMusic.volume = volume;
+    correctSound.volume = volume;
+    wrongSound.volume = volume;
+    
+    // نمایش صفحه اول
+    showScreen('start');
+    
+    // شروع انیمیشن گل‌ها
+    animateFlowers();
+}
+
+// نمایش صفحه مورد نظر
+function showScreen(screenName) {
+    // مخفی کردن همه صفحات
+    startScreen.classList.remove('active');
+    gameScreen.classList.remove('active');
+    endScreen.classList.remove('active');
+    
+    // نمایش صفحه درخواستی
+    currentScreen = screenName;
+    
+    if (screenName === 'start') {
+        startScreen.classList.add('active');
+        stopTimer();
+        if (musicEnabled) {
+            backgroundMusic.pause();
+            backgroundMusic.currentTime = 0;
+        }
+    } else if (screenName === 'game') {
+        gameScreen.classList.add('active');
+        startGameplay();
+    } else if (screenName === 'end') {
+        endScreen.classList.add('active');
+        showResults();
+    }
+}
+
+// شروع بازی
+function startGame() {
+    playerName = studentNameInput.value.trim();
+    playerGrade = studentGradeSelect.value;
+    
+    if (!playerName) {
+        alert("لطفاً نام خود را وارد کنید!");
+        studentNameInput.focus();
+        return;
+    }
+    
+    if (!playerGrade) {
+        alert("لطفاً پایه تحصیلی خود را انتخاب کنید!");
+        studentGradeSelect.focus();
+        return;
+    }
+    
+    // نمایش اطلاعات بازیکن
+    playerNameDisplay.textContent = `بازیکن: ${playerName}`;
+    
+    const gradeText = {
+        'first': 'اول',
+        'second': 'دوم',
+        'third': 'سوم',
+        'fourth': 'چهارم',
+        'fifth': 'پنجم',
+        'sixth': 'ششم'
+    };
+    
+    playerGradeDisplay.textContent = `پایه: ${gradeText[playerGrade] || playerGrade}`;
+    
+    // شروع بازی
+    showScreen('game');
+}
+
+// شروع گیم پلی
+function startGameplay() {
+    // ریست کردن متغیرها
+    score = 0;
+    timeLeft = 60;
+    currentQuestionIndex = 0;
+    
+    // به‌روزرسانی نمایش
+    scoreDisplay.textContent = score;
+    timerDisplay.textContent = timeLeft;
+    currentQuestionDisplay.textContent = currentQuestionIndex + 1;
+    totalQuestionsDisplay.textContent = questions.length;
+    
+    // شروع تایمر
+    startTimer();
+    
+    // نمایش اولین سوال
+    loadQuestion();
+    
+    // شروع موزیک اگر فعال باشد
+    if (musicEnabled) {
+        backgroundMusic.currentTime = 0;
+        backgroundMusic.play().catch(e => console.log("اتوماتیک پلی بلاک شده"));
+    }
+}
+
+// شروع تایمر
+function startTimer() {
+    clearInterval(timerInterval);
+    
+    timerInterval = setInterval(() => {
+        timeLeft--;
+        timerDisplay.textContent = timeLeft;
+        
+        if (timeLeft <= 0) {
+            endGame();
+        }
+    }, 1000);
+}
+
+// توقف تایمر
+function stopTimer() {
+    clearInterval(timerInterval);
+}
+
+// بارگذاری سوال
+function loadQuestion() {
+    const question = questions[currentQuestionIndex];
+    
+    // به‌روزرسانی متن سوال
+    questionText.textContent = question.question;
+    
+    // پاک کردن گزینه‌های قبلی
+    optionsContainer.innerHTML = '';
+    
+    // ایجاد گزینه‌های جدید
+    question.options.forEach((option, index) => {
+        const optionElement = document.createElement('div');
+        optionElement.className = 'option';
+        optionElement.textContent = `${index + 1}. ${option}`;
+        optionElement.dataset.index = index;
+        
+        optionElement.addEventListener('click', () => selectAnswer(index));
+        
+        optionsContainer.appendChild(optionElement);
+    });
+    
+    // غیرفعال کردن دکمه سوال بعدی
+    nextQuestionBtn.disabled = true;
+    
+    // به‌روزرسانی پیشرفت
+    updateProgress();
+    
+    // ریست کردن انیمیشن
+    animatedObject.style.animation = 'bounce 2s infinite alternate';
+    feedback.textContent = '';
+    feedback.className = 'feedback';
+}
+
+// انتخاب پاسخ
+function selectAnswer(selectedIndex) {
+    const question = questions[currentQuestionIndex];
+    const options = document.querySelectorAll('.option');
+    
+    // غیرفعال کردن کلیک روی گزینه‌ها
+    options.forEach(option => {
+        option.style.pointerEvents = 'none';
+    });
+    
+    // بررسی پاسخ
+    if (selectedIndex === question.correctAnswer) {
+        // پاسخ صحیح
+        options[selectedIndex].classList.add('correct');
+        score += 10;
+        scoreDisplay.textContent = score;
+        
+        // نمایش فیدبک
+        feedback.textContent = "آفرین! پاسخ صحیح است!";
+        feedback.classList.add('correct');
+        
+        // پخش صدای صحیح
+        if (musicEnabled) {
+            correctSound.currentTime = 0;
+            correctSound.play();
+        }
+        
+        // انیمیشن
+        animatedObject.style.animation = 'none';
+        setTimeout(() => {
+            animatedObject.style.animation = 'bounce 0.5s';
+            animatedObject.innerHTML = '<i class="fas fa-check-circle"></i>';
+            animatedObject.style.color = '#4caf50';
+        }, 10);
+    } else {
+        // پاسخ غلط
+        options[selectedIndex].classList.add('wrong');
+        options[question.correctAnswer].classList.add('correct');
+        
+        // نمایش فیدبک
+        feedback.textContent = "پاسخ صحیح: " + question.options[question.correctAnswer];
+        feedback.classList.add('wrong');
+        
+        // پخش صدای غلط
+        if (musicEnabled) {
+            wrongSound.currentTime = 0;
+            wrongSound.play();
+        }
+        
+        // انیمیشن
+        animatedObject.style.animation = 'none';
+        setTimeout(() => {
+            animatedObject.style.animation = 'shake 0.5s';
+            animatedObject.innerHTML = '<i class="fas fa-times-circle"></i>';
+            animatedObject.style.color = '#f44336';
+        }, 10);
+    }
+    
+    // فعال کردن دکمه سوال بعدی
+    nextQuestionBtn.disabled = false;
+}
+
+// سوال بعدی
+function nextQuestion() {
+    currentQuestionIndex++;
+    
+    if (currentQuestionIndex < questions.length) {
+        loadQuestion();
+        
+        // ریست انیمیشن
+        animatedObject.innerHTML = '<i class="fas fa-book-open"></i>';
+        animatedObject.style.color = '#ff6b8b';
+        animatedObject.style.animation = 'bounce 2s infinite alternate';
+        
+        // به‌روزرسانی شماره سوال
+        currentQuestionDisplay.textContent = currentQuestionIndex + 1;
+    } else {
+        endGame();
+    }
+}
+
+// نمایش راهنمایی
+function showHint() {
+    const question = questions[currentQuestionIndex];
+    alert(`راهنمایی: ${question.hint}`);
+}
+
+// به‌روزرسانی پیشرفت
+function updateProgress() {
+    const progressPercent = ((currentQuestionIndex + 1) / questions.length) * 100;
+    progressFill.style.width = `${progressPercent}%`;
+}
+
+// پایان بازی
+function endGame() {
+    stopTimer();
+    showScreen('end');
+    
+    // توقف موزیک
+    backgroundMusic.pause();
+}
+
+// نمایش نتایج
+function showResults() {
+    finalPlayerName.textContent = `نام: ${playerName}`;
+    
+    const gradeText = {
+        'first': 'اول',
+        'second': 'دوم',
+        'third': 'سوم',
+        'fourth': 'چهارم',
+        'fifth': 'پنجم',
+        'sixth': 'ششم'
+    };
+    
+    finalGrade.textContent = `پایه: ${gradeText[playerGrade] || playerGrade}`;
+    finalScore.textContent = score;
+    
+    // پیام بر اساس امتیاز
+    let message = "";
+    let messageColor = "";
+    
+    if (score >= 80) {
+        message = "عالی! شما نابغه فارسی هستید!";
+        messageColor = "#4caf50";
+    } else if (score >= 60) {
+        message = "خیلی خوب! فارسی شما قوی است!";
+        messageColor = "#2196f3";
+    } else if (score >= 40) {
+        message = "خوب است! می‌توانید بهتر هم بشوید!";
+        messageColor = "#ff9800";
+    } else {
+        message = "نیاز به تمرین بیشتر دارید!";
+        messageColor = "#f44336";
+    }
+    
+    resultMessage.textContent = message;
+    resultMessage.style.color = messageColor;
+    
+    // پخش موزیک پایان اگر فعال باشد
+    if (musicEnabled) {
+        // می‌توانید یک موزیک پایان اضافه کنید
+        setTimeout(() => {
+            backgroundMusic.currentTime = 0;
+            backgroundMusic.play().catch(e => console.log("اتوماتیک پلی بلاک شده"));
+        }, 500);
+    }
+}
+
+// شروع مجدد بازی
+function restartGame() {
+    showScreen('game');
+    startGameplay();
+}
+
+// بازگشت به صفحه اول
+function goToStartScreen() {
+    showScreen('start');
+}
+
+// کنترل موزیک
+function toggleMusic() {
+    musicEnabled = !musicEnabled;
+    const icon = musicToggleBtn.querySelector('i');
+    
+    if (musicEnabled) {
+        icon.className = 'fas fa-volume-up';
+        musicToggleBtn.innerHTML = '<i class="fas fa-volume-up"></i> موزیک بازی';
+        backgroundMusic.volume = volume;
+        
+        // اگر در صفحه بازی هستیم، موزیک را پلی کنیم
+        if (currentScreen === 'game') {
+            backgroundMusic.play().catch(e => console.log("اتوماتیک پلی بلاک شده"));
+        }
+    } else {
+        icon.className = 'fas fa-volume-mute';
+        musicToggleBtn.innerHTML = '<i class="fas fa-volume-mute"></i> موزیک بازی';
+        backgroundMusic.volume = 0;
+    }
+}
+
+// به‌روزرسانی حجم صدا
+function updateVolume() {
+    volume = volumeSlider.value / 100;
+    
+    if (musicEnabled) {
+        backgroundMusic.volume = volume;
+        correctSound.volume = volume;
+        wrongSound.volume = volume;
+    }
+}
+
+// انیمیشن گل‌ها
+function animateFlowers() {
+    const flowers = document.querySelectorAll('.flower');
+    
+    flowers.forEach((flower, index) => {
+        // تنظیم انیمیشن تصادفی برای هر گل
+        const duration = 3 + Math.random() * 4;
+        const delay = Math.random() * 2;
+        
+        flower.style.animation = `float ${duration}s infinite ${delay}s ease-in-out`;
+    });
+}
+
+// اضافه کردن استایل انیمیشن تکان خوردن
+const style = document.createElement('style');
+style.textContent = `
+    @keyframes shake {
+        0%, 100% { transform: translateX(0); }
+        25% { transform: translateX(-10px); }
+        75% { transform: translateX(</script>
